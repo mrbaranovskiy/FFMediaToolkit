@@ -36,7 +36,7 @@
                 Info.SampleRate,
                 0,
                 null).ThrowIfError("Cannot allocate SwrContext");
-            ffmpeg.swr_init(context);
+            ffmpeg.swr_init(context).ThrowIfError("Cannot initialize SwrContext");
             swrContext = context;
         }
 
@@ -52,19 +52,7 @@
         public new AudioData GetNextFrame()
         {
             var frame = base.GetNextFrame() as AudioFrame;
-
-            var converted = AudioFrame.Create(
-                frame.SampleRate,
-                frame.NumChannels,
-                frame.NumSamples,
-                frame.ChannelLayout,
-                SampleFormat.SingleP,
-                frame.DecodingTimestamp,
-                frame.PresentationTimestamp);
-
-            ffmpeg.swr_convert_frame(swrContext, converted.Pointer, frame.Pointer);
-
-            return new AudioData(converted);
+            return new AudioData(ConvertFrame(frame));
         }
 
         /// <summary>
@@ -96,19 +84,7 @@
         public new AudioData GetFrame(TimeSpan time)
         {
             var frame = base.GetFrame(time) as AudioFrame;
-
-            var converted = AudioFrame.Create(
-                frame.SampleRate,
-                frame.NumChannels,
-                frame.NumSamples,
-                frame.ChannelLayout,
-                SampleFormat.SingleP,
-                frame.DecodingTimestamp,
-                frame.PresentationTimestamp);
-
-            ffmpeg.swr_convert_frame(swrContext, converted.Pointer, frame.Pointer);
-
-            return new AudioData(converted);
+            return new AudioData(ConvertFrame(frame));
         }
 
         /// <summary>
@@ -147,6 +123,40 @@
             }
 
             base.Dispose();
+        }
+
+        /// <summary>
+        /// Converts a decoded frame to planar float samples.
+        /// </summary>
+        private AudioFrame ConvertFrame(AudioFrame frame)
+        {
+            var converted = AudioFrame.Create(
+                frame.SampleRate,
+                frame.NumChannels,
+                frame.NumSamples,
+                frame.ChannelLayout,
+                SampleFormat.SingleP,
+                frame.DecodingTimestamp,
+                frame.PresentationTimestamp);
+
+            var result = ffmpeg.swr_convert_frame(swrContext, converted.Pointer, frame.Pointer);
+
+            // The context is set up from the stream header, but decoded frames can differ from it
+            // (e.g. an unspecified channel order instead of the default layout, or a mid-stream format change).
+            // Closing the context makes swr_convert_frame reconfigure itself from the frames.
+            if (result == ffmpeg.AVERROR_INPUT_CHANGED || result == ffmpeg.AVERROR_OUTPUT_CHANGED)
+            {
+                ffmpeg.swr_close(swrContext);
+                result = ffmpeg.swr_convert_frame(swrContext, converted.Pointer, frame.Pointer);
+            }
+
+            if (result < 0)
+            {
+                converted.Dispose();
+                result.ThrowIfError("Cannot resample the audio frame");
+            }
+
+            return converted;
         }
     }
 }

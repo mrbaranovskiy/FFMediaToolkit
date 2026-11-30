@@ -42,7 +42,7 @@
                 config.SampleRate,
                 0,
                 null).ThrowIfError("Cannot allocate SwrContext");
-            ffmpeg.swr_init(context);
+            ffmpeg.swr_init(context).ThrowIfError("Cannot initialize SwrContext");
 
             swrContext = context;
             Configuration = config;
@@ -86,7 +86,7 @@
                 frame.PresentationTimestamp);
             converted.PresentationTimestamp = customPtsValue;
 
-            ffmpeg.swr_convert_frame(swrContext, converted.Pointer, frame.Pointer);
+            ffmpeg.swr_convert_frame(swrContext, converted.Pointer, frame.Pointer).ThrowIfError("Cannot resample the audio frame");
 
             encoder.Push(converted);
             converted.Dispose();
