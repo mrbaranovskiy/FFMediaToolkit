@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\FFMediaToolkit\FFMediaToolkit.csproj" />
+  </ItemGroup>
+
+  <!-- Keep the FFmpeg sources and build output out of the project's items. -->
+  <ItemGroup>
+    <Compile Remove="FFmpeg\**;FFmpeg-n*\**;ffmpeg-build\**;ffmpeg-bin\**" />
+    <None Remove="FFmpeg\**;FFmpeg-n*\**;ffmpeg-build\**;ffmpeg-bin\**" />
+  </ItemGroup>
+
+  <!-- FFmpeg DLLs built by build-ffmpeg.sh from the FFmpeg submodule. Copied to the folder FFmpegLoader
+       searches by default, so the app runs without the "ffmpeg" option. -->
+  <ItemGroup>
+    <None Include="ffmpeg-bin\*.dll" Link="runtimes\win-x64\native\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+[submodule "Examples/WavToOpus/FFmpeg"]
+	path = Examples/WavToOpus/FFmpeg
+	url = https://github.com/FFmpeg/FFmpeg.git
+	shallow = true

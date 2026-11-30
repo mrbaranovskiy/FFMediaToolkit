@@ -1,0 +1,2 @@
+# Prebuilt FFmpeg libraries: never touch line endings
+*.dll binary

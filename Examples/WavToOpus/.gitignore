@@ -1,0 +1,16 @@
+# Intermediate FFmpeg build files from build-ffmpeg.sh (only ffmpeg-bin/*.dll is committed)
+ffmpeg-build/
+
+# Local copies of FFmpeg sources (the FFmpeg submodule is the tracked source)
+FFmpeg-n*/
+FFmpeg-n*.zip
+
+# Test media produced by running the example
+*.wav
+*.opus
+*.ogg
+*.webm
+*.mkv
+
+# Editor settings
+.vscode/

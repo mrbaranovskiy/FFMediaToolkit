@@ -12,19 +12,50 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Examples", "Examples", "{B36A84DF-456D-A817-6EDD-3EC3E7F6E11F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WavToOpus", "Examples\WavToOpus\WavToOpus.csproj", "{A6CF20B1-A205-42B1-A00C-F87872DC494F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Debug|x64.Build.0 = Debug|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Debug|x86.Build.0 = Debug|Any CPU
 		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Release|x64.ActiveCfg = Release|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Release|x64.Build.0 = Release|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Release|x86.ActiveCfg = Release|Any CPU
+		{F9957DDC-E1BF-4318-BC33-6B7C73C3536E}.Release|x86.Build.0 = Release|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Debug|x64.Build.0 = Debug|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Debug|x86.Build.0 = Debug|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Release|x64.ActiveCfg = Release|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Release|x64.Build.0 = Release|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Release|x86.ActiveCfg = Release|Any CPU
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A6CF20B1-A205-42B1-A00C-F87872DC494F} = {B36A84DF-456D-A817-6EDD-3EC3E7F6E11F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A4EC0BD8-5AC2-46FB-9CC1-20AA18D1E60C}
